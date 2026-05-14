@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador do Algoritmo de Berkley</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Sincronização de Compartilhamento de Recurso</h1>
+    <p>Simulador do Algoritmo de Berkley</p>
+  </header>
+
+  <main>
+    <section class="server">
+      <h2>Servidor</h2>
+      <div class="server-info">
+        <div class="info">
+          <label for="server-time">Hora local do servidor:</label>
+          <input type="text" id="server-time" maxlength="5" placeholder="hh:mm" />
+        </div>
+      </div>
+      <button id="sync-button">Sincronizar relógios</button>
+      <p id="sync-status" class="sync-status">Aguardando sincronização...</p>
+    </section>
+
+    <section class="clients">
+      <h2>Clientes</h2>
+      <p>Informe a hora local e a hora de envio de cada cliente.</p>
+      <div class="client-grid">
+        <div class="client-card" id="client-1">
+          <h3>Cliente 1</h3>
+          <div class="info">
+            <label for="client-local-time-1">Hora local:</label>
+            <input type="text" id="client-local-time-1" maxlength="5" placeholder="hh:mm" />
+          </div>
+          <div class="info">
+            <label for="client-send-time-1">Hora do envio:</label>
+            <input type="text" id="client-send-time-1" maxlength="5" placeholder="hh:mm" />
+          </div>
+        </div>
+
+        <div class="client-card" id="client-2">
+          <h3>Cliente 2</h3>
+          <div class="info">
+            <label for="client-local-time-2">Hora local:</label>
+            <input type="text" id="client-local-time-2" maxlength="5" placeholder="hh:mm" />
+          </div>
+          <div class="info">
+            <label for="client-send-time-2">Hora do envio:</label>
+            <input type="text" id="client-send-time-2" maxlength="5" placeholder="hh:mm" />
+          </div>
+        </div>
+
+        <div class="client-card" id="client-3">
+          <h3>Cliente 3</h3>
+          <div class="info">
+            <label for="client-local-time-3">Hora local:</label>
+            <input type="text" id="client-local-time-3" maxlength="5" placeholder="hh:mm" />
+          </div>
+          <div class="info">
+            <label for="client-send-time-3">Hora do envio:</label>
+            <input type="text" id="client-send-time-3" maxlength="5" placeholder="hh:mm" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <h2>Resultado da sincronização</h2>
+      <div class="result-panel">
+        <div class="result-box">
+          <h3>1. Horários locais iniciais</h3>
+          <ul id="initial-times"></ul>
+        </div>
+        <div class="result-box">
+          <h3>2. Clock Lógico</h3>
+          <div class="result-row">
+            <span class="result-label">Hora média:</span>
+            <span class="result-value" id="average-clock">--:--</span>
+          </div>
+        </div>
+        <div class="result-box">
+          <h3>3. Ajustes do clock</h3>
+          <ul id="clock-adjustments"></ul>
+        </div>
+        <div class="result-box">
+          <h3>4. Ordem de envio antes da sincronização</h3>
+          <ol id="order-before"></ol>
+        </div>
+        <div class="result-box">
+          <h3>5. Ordem de envio após a sincronização</h3>
+          <ol id="order-after"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
